@@ -6,8 +6,8 @@ import Tag from "@/components/ui/Tag";
 import { caseHref } from "@/content/cases";
 
 // Direction E (brief: docs/briefs/selected-work-direction-e.md, mockup: docs/briefs/selected-work-direction-e.html).
-// Two levels: one wide FanDuel featured band, then three separate cards with gaps, each identified by its company
-// logo cover. Covers are greyscale at rest and colour on hover or focus. An in-progress row closes the section.
+// Two levels: one wide FanDuel featured band, then three separate cards with gaps, each identified by an image
+// cover. Covers are greyscale at rest and colour on hover or focus. An in-progress row closes the section.
 
 // One colour image per cover. Greyscale at rest only where hover exists, so touch screens show colour.
 const coverFilter =
@@ -41,7 +41,15 @@ export default function SelectedWork() {
 
       <div className="mt-24 grid grid-cols-1 gap-40 lg:grid-cols-3 lg:gap-24">
         <Reveal delay={0}>
-          <AiCard />
+          <Card
+            href={caseHref("fd-ai-readiness")}
+            image="/images/home/cover-ai-ready.webp"
+            alt="AI-ready design system diagram: Figma, code, MCP and agents feeding one source"
+            company="FanDuel"
+            meta="2026 / Systems, AI"
+            title="The system becomes shared AI infrastructure"
+            body="A governed source helps AI agents build accurately with the design system."
+          />
         </Reveal>
         <Reveal delay={1}>
           <Card
@@ -178,53 +186,6 @@ function Card({
         />
       </div>
     </CardShell>
-  );
-}
-
-function AiCard() {
-  return (
-    <CardShell
-      href={caseHref("fd-ai-readiness")}
-      company="FanDuel"
-      meta="2026 / Systems, AI"
-      title="The system becomes shared AI infrastructure"
-      body="A governed source helps AI agents build accurately with the design system."
-    >
-      <div className="grid aspect-[16/10] place-items-center overflow-hidden border border-default bg-surface">
-        <AiDiagram />
-      </div>
-    </CardShell>
-  );
-}
-
-// One parent node fanning out to four parts, built from tokens. Same rest and hover filter as the image covers.
-function AiDiagram() {
-  return (
-    <div aria-hidden className={`w-[296px] max-w-[80%] ${coverFilter}`}>
-      <div className="mx-auto flex w-[240px] max-w-full flex-col items-center gap-8 rounded-sm border border-subtle bg-surface px-12 py-12 shadow-1">
-        <svg width="18" height="18" viewBox="0 0 18 18" className="text-action-accent" fill="currentColor">
-          <rect x="1" y="1" width="7" height="9" />
-          <rect x="10" y="1" width="7" height="5" />
-          <rect x="10" y="8" width="7" height="9" />
-          <rect x="1" y="12" width="7" height="5" />
-        </svg>
-        <span className="type-label-xs text-primary">AI-READY DESIGN SYSTEM</span>
-      </div>
-      <svg
-        viewBox="0 0 296 20"
-        preserveAspectRatio="none"
-        className="block h-[20px] w-full text-secondary"
-        fill="none"
-        stroke="currentColor"
-      >
-        <path vectorEffect="non-scaling-stroke" d="M148 0V10M34 10H262M34 10V20M110 10V20M186 10V20M262 10V20" />
-      </svg>
-      <div className="flex gap-8">
-        {[0, 1, 2, 3].map((i) => (
-          <span key={i} className="h-[24px] flex-1 border border-subtle bg-surface" />
-        ))}
-      </div>
-    </div>
   );
 }
 
