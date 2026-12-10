@@ -114,8 +114,6 @@ Also update the comment at the top of `SelectedWork.tsx`. It currently says "Fig
 
 Follow the CLAUDE.md conventions. Suggested branch: `feat/selected-work-logo-covers`. Suggested PR title: `feat: rebuild Home selected work with logo covers`.
 
-The working tree currently has unrelated uncommitted work from `feat/perk-interview-deck`. Don't mix it in. Ask the owner how to separate it before branching; don't stash it or move it without asking. The owner commits by hand, so don't commit.
-
 ## Done when
 
 - [ ] `npx tsc --noEmit` passes.
