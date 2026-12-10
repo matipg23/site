@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Selected work: Direction E (reference mockup)</title>
+<!-- Reference mockup for docs/briefs/selected-work-direction-e.md. Not part of the site build.
+     Dark mode, default theme. Values resolved from design-system/bricks/generated/bricks.tokens.css. -->
+<link href="https://fonts.googleapis.com/css2?family=Kode+Mono:wght@400;500&family=Public+Sans:wght@400;500&family=Zalando+Sans+Expanded:ital,wght@0,700;0,900;1,900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --page: #04110b;          /* --background-page */
+    --surface: #0a1d14;       /* --background-surface */
+    --border: #1a3527;        /* --border-default */
+    --border-subtle: #2a5a40; /* --border-subtle */
+    --text: #ecf3ee;          /* --text-primary */
+    --text-2: #9db8a8;        /* --text-secondary */
+    --accent: #b8f25a;        /* --text-accent / --action-accent */
+    --bluefield-surface: #14204c; /* bluefield dark --bricks-background-surface */
+    --display: "Zalando Sans Expanded", system-ui, sans-serif;
+    --body: "Public Sans", system-ui, sans-serif;
+    --mono: "Kode Mono", ui-monospace, monospace;
+    --ease: cubic-bezier(.2,.7,.2,1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--page); color: var(--text); font-family: var(--body); -webkit-font-smoothing: antialiased; }
+  .container { max-width: 1440px; margin: 0 auto; padding: 0 96px; }
+
+  .toolbar { position: sticky; top: 0; z-index: 5; background: rgba(4,17,11,.92); border-bottom: 1px solid var(--border); padding: 12px 96px; display: flex; gap: 16px; align-items: center; font-family: var(--mono); font-size: 12px; color: var(--text-2); }
+  .toolbar button { font: inherit; color: var(--page); background: var(--accent); border: 0; padding: 6px 12px; cursor: pointer; }
+
+  .section { padding: 96px 0 120px; }
+  .chip { display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px; background: var(--surface); font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: 1.2px; text-transform: uppercase; color: var(--accent); }
+  .chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .intro { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; margin-top: 24px; }
+  .intro p { font-size: 20px; line-height: 32px; color: var(--text-2); max-width: 788px; }
+  .all-link { font-family: var(--mono); font-size: 16px; color: var(--accent); white-space: nowrap; }
+  .mono-meta { font-family: var(--mono); font-size: 12px; line-height: 16px; letter-spacing: 1.2px; font-weight: 500; text-transform: uppercase; color: var(--text-2); }
+  .company { font-family: var(--display); font-weight: 700; font-size: 15px; letter-spacing: .02em; text-transform: uppercase; color: var(--text); }
+  .body-sm { font-size: 16px; line-height: 26px; color: var(--text-2); text-wrap: pretty; }
+
+  .card { display: block; color: inherit; text-decoration: none; }
+  .card h3 { transition: color .3s var(--ease); }
+
+  /* Cover: one colour image. Rest = CSS greyscale (matches the supplied rest artwork). Hover = full colour. */
+  .cover-box { position: relative; overflow: hidden; background: #f0f0f0; }
+  .cover-box img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) brightness(.94); transition: filter .4s var(--ease), transform .6s var(--ease); }
+  .card:hover .cover-box img, .card:focus-visible .cover-box img, .force-hover .cover-box img { filter: none; transform: scale(1.03); }
+  .card:hover h3, .card:focus-visible h3, .force-hover .card h3 { color: var(--accent); }
+  .card:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+  /* Featured band */
+  .feature { margin-top: 56px; display: grid; grid-template-columns: 5fr 7fr; border: 1px solid var(--border); }
+  .feature .copy { position: relative; padding: 48px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; background: var(--surface); }
+  /* product-theme layer: fades in behind the copy on hover */
+  .feature .copy::before { content: ""; position: absolute; inset: 0; background: var(--bluefield-surface); opacity: 0; transition: opacity .35s var(--ease); }
+  .feature .copy > * { position: relative; }
+  .feature:hover .copy::before, .feature:focus-visible .copy::before, .force-hover .feature .copy::before { opacity: 1; }
+  .feature h3 { margin-top: 16px; font-family: var(--display); font-weight: 900; font-style: italic; text-transform: uppercase; font-size: 40px; line-height: .95; text-wrap: balance; }
+  .stats { display: flex; gap: 40px; border-top: 1px solid var(--border-subtle); padding-top: 24px; }
+  .stats b { display: block; font-family: var(--display); font-weight: 900; font-size: 30px; line-height: 1; color: var(--accent); }
+  .stats span { display: block; margin-top: 6px; font-family: var(--mono); font-size: 11px; letter-spacing: 1.1px; text-transform: uppercase; color: var(--text-2); }
+  .read { margin-top: 28px; font-family: var(--mono); font-size: 16px; color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+  /* Featured cover is never cropped: the cell stretches to the copy's height and the artwork is fitted
+     inside it with object-fit: contain. The box colour follows the artwork's own background
+     (#f0f0f0 at rest, white on hover) so any spare space is invisible. */
+  .feature { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .feature .cover-box { min-height: 100%; transition: background-color .4s var(--ease); }
+  .feature .cover-box img { object-fit: contain; }
+  .feature:hover .cover-box, .feature:focus-visible .cover-box, .force-hover .feature .cover-box { background: #fff; }
+  .feature .copy { padding: 40px; }
+
+  /* Three cards */
+  .row { margin-top: 24px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .small .cover-box { aspect-ratio: 16 / 10; border: 1px solid var(--border); }
+  .small .meta { margin-top: 20px; display: flex; gap: 12px; }
+  .small .meta .mono-meta:first-child { color: var(--text); }
+  .small h3 { margin-top: 10px; font-family: var(--display); font-weight: 700; font-size: 20px; line-height: 1.2; letter-spacing: -.01em; text-wrap: balance; }
+  .small p { margin-top: 10px; font-size: 15px; line-height: 24px; }
+
+  /* AI card: token-built diagram instead of an image, same rest/hover filter */
+  .diagram-box { background: var(--surface); display: grid; place-items: center; }
+  .cover-box .art { width: 296px; max-width: 80%; filter: grayscale(1) brightness(.94); transition: filter .4s var(--ease), transform .6s var(--ease); }
+  .card:hover .cover-box .art, .card:focus-visible .cover-box .art, .force-hover .cover-box .art { filter: none; transform: scale(1.03); }
+  .node-parent { margin: 0 auto; width: 240px; max-width: 100%; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px; border: 1px solid var(--border-subtle); background: var(--surface); box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+  .node-parent span { font-family: var(--display); font-weight: 700; font-size: 14px; line-height: 20px; color: var(--text); }
+  .node-icon { color: var(--accent); }
+  .connector { display: block; width: 100%; height: 20px; color: var(--text-2); }
+  .children { display: flex; gap: 8px; }
+  .children span { flex: 1; height: 24px; border: 1px solid var(--border-subtle); background: var(--surface); }
+
+  /* In-progress row */
+  .wip { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+  .tag { font-family: var(--mono); font-size: 11px; letter-spacing: 1.1px; text-transform: uppercase; color: var(--text-2); border: 1px solid var(--border-subtle); padding: 4px 8px; }
+  .wip-title { font-size: 16px; color: var(--text); }
+
+  @media (max-width: 1023px) {
+    .container, .toolbar { padding-left: 24px; padding-right: 24px; }
+    .intro { flex-direction: column; align-items: flex-start; gap: 24px; }
+    .feature { grid-template-columns: 1fr; }
+    .feature .cover-box { order: -1; aspect-ratio: 16 / 10; min-height: 0; }
+    .feature .copy { padding: 24px; }
+    .row { grid-template-columns: 1fr; gap: 40px; }
+  }
+  /* Touch screens never hover: show covers in colour */
+  @media (hover: none) { .cover-box img, .cover-box .art { filter: none; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <span>Reference mockup, dark mode. Hover a card, or</span>
+  <button onclick="document.body.classList.toggle('force-hover')">toggle all hover states</button>
+</div>
+<script>if (location.hash === '#hover') document.body.classList.add('force-hover');</script>
+<div class="container">
+<section class="section">
+  <span class="chip">Selected work</span>
+  <div class="intro"><p>Each piece opens into a full case study: the decisions, the trade-offs, and what I'd do differently.</p><span class="all-link">All case studies ↗</span></div>
+
+  <a class="card feature" href="#">
+    <div class="copy">
+      <div>
+        <div style="display:flex;gap:16px;align-items:baseline"><span class="company">FanDuel</span><span class="mono-meta">2024–25 / Systems, leadership</span></div>
+        <h3>Design system alignment program</h3>
+        <p class="body-sm" style="margin-top:20px;max-width:420px">Scaling trust, not just components. Three embedded specialists, twenty-plus designers, and one adoption goal.</p>
+      </div>
+      <div>
+        <div class="stats"><div><b>5</b><span>Verticals</span></div><div><b>20+</b><span>Designers</span></div><div><b>3</b><span>Specialists</span></div></div>
+        <p class="read">Read case study →</p>
+      </div>
+    </div>
+    <div class="cover-box"><img src="../../public/images/home/cover-fanduel.webp" alt="FanDuel logo"></div>
+  </a>
+
+  <div class="row">
+    <a class="card small" href="#">
+      <div class="cover-box diagram-box">
+        <!-- Same diagram as today's AiCard in SelectedWork.tsx: built from tokens, no image file -->
+        <div class="art diagram" aria-hidden="true">
+          <div class="node-parent">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" class="node-icon"><rect x="1" y="1" width="7" height="9"/><rect x="10" y="1" width="7" height="5"/><rect x="10" y="8" width="7" height="9"/><rect x="1" y="12" width="7" height="5"/></svg>
+            <span>AI-READY DESIGN SYSTEM</span>
+          </div>
+          <svg viewBox="0 0 296 20" preserveAspectRatio="none" class="connector" fill="none" stroke="currentColor"><path vector-effect="non-scaling-stroke" d="M148 0V10M34 10H262M34 10V20M110 10V20M186 10V20M262 10V20"/></svg>
+          <div class="children"><span></span><span></span><span></span><span></span></div>
+        </div>
+      </div>
+      <div class="meta"><span class="mono-meta">FanDuel</span><span class="mono-meta">2026 / Systems, AI</span></div>
+      <h3>The system becomes shared AI infrastructure</h3>
+      <p class="body-sm">A governed source helps AI agents build accurately with the design system.</p>
+    </a>
+    <a class="card small" href="#">
+      <div class="cover-box"><img src="../../public/images/home/cover-newskit.webp" alt="NewsKit logo"></div>
+      <div class="meta"><span class="mono-meta">News UK</span><span class="mono-meta">2021–22 / Product</span></div>
+      <h3>One account, multiple brands</h3>
+      <p class="body-sm">Settings, subscriptions and notifications designed once, served across every masthead.</p>
+    </a>
+    <a class="card small" href="#">
+      <div class="cover-box"><img src="../../public/images/home/cover-nutmeg.webp" alt="Nutmeg logo"></div>
+      <div class="meta"><span class="mono-meta">Nutmeg</span><span class="mono-meta">2019–20 / Product</span></div>
+      <h3>Mobile onboarding and native investing</h3>
+      <p class="body-sm">New investment journeys from concept to launch, and dark mode on iOS and Android.</p>
+    </a>
+  </div>
+
+  <div class="wip">
+    <span class="tag">In progress</span>
+    <span class="wip-title">Token-powered colour system</span>
+    <span class="mono-meta">FanDuel / 2022 / Systems</span>
+  </div>
+</section>
+</div>
+</body>
+</html>
