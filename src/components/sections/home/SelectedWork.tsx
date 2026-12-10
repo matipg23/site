@@ -48,7 +48,7 @@ export default function SelectedWork() {
             company="FanDuel"
             meta="2026 / Systems, AI"
             title="The system becomes shared AI infrastructure"
-            body="A governed source helps AI agents build accurately with the design system."
+            body="Testing and proving how a governed source helps AI agents build accurately with the design system."
           />
         </Reveal>
         <Reveal delay={1}>
@@ -114,8 +114,8 @@ function Featured() {
             Design system alignment program
           </h3>
           <p className="type-body-sm mt-24 max-w-[420px] text-secondary">
-            Scaling trust, not just components. Three embedded specialists, twenty-plus designers, and one adoption
-            goal.
+            Re-designing operational models and ways of working. Three embedded design system specialists helping more
+            than twenty designers level up adoption.
           </p>
         </div>
         <div className="relative">
