@@ -122,8 +122,8 @@ export default function Page() {
       </CaseSection>
 
       <CaseSection label="The outcomes">
-        <div className="grid gap-48 lg:grid-cols-[600px_1fr] lg:gap-64">
-          <div className="flex flex-col gap-24">
+        <div className="grid gap-48 lg:gap-64 min-[1440px]:grid-cols-[600px_1fr]">
+          <div className="flex max-w-prose flex-col gap-24 min-[1440px]:max-w-none">
             <h3 className="type-display-xs text-primary">
               The numbers moved.
               <br /> <Accent>So did the relationship</Accent>

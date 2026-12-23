@@ -167,7 +167,7 @@ export default function TokenInspector({
         id={panelId}
         role="region"
         aria-label="Design tokens"
-        className={`${open ? "flex" : "hidden"} absolute ${down ? "top-[calc(100%+12px)]" : "bottom-[calc(100%+12px)]"} right-16 z-30 max-h-[min(calc(100svh-240px),720px)] w-[min(607px,calc(100vw-32px))] flex-col border border-default bg-surface normal-case tracking-normal text-primary shadow-2 md:right-32`}
+        className={`${open ? "flex" : "hidden"} absolute ${down ? "top-[calc(100%+12px)]" : "bottom-[calc(100%+12px)]"} right-16 z-30 max-h-[min(calc(100svh-240px),720px)] w-[min(607px,calc(100vw-32px))] flex-col border border-default bg-surface normal-case tracking-normal text-primary shadow-2 md:right-48 lg:right-64 xl:right-80`}
       >
         <div className="flex items-start justify-between gap-16 p-24 pb-16">
           <div>

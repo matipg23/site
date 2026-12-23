@@ -7,13 +7,13 @@ import NowCard from "./NowCard";
 export default function Hero() {
   return (
     <section className="border-b border-default">
-      <div className="container-page flex flex-col gap-40 py-section md:gap-56">
+      <div className="container-page flex flex-col gap-40 py-section [container-type:inline-size] md:gap-56">
         <div className="flex flex-wrap items-center justify-between gap-x-24 gap-y-16">
-          <p className="type-mono-lg text-secondary">Staff-level Product Designer · Design Systems</p>
+          <p className="type-mono-lg text-secondary">Staff Product Designer · Design Systems</p>
           <SocialLinks only={["LinkedIn", "Medium"]} />
         </div>
 
-        <h1 className="type-display-lg text-primary">
+        <h1 className="type-display-lg type-display-fit text-primary">
           I design products
           <br /> and the <span className="text-accent">systems</span>
           <br /> behind them
@@ -32,7 +32,7 @@ export default function Hero() {
           <div className="flex flex-col gap-40 lg:flex-row lg:items-end lg:justify-between">
             <div className="flex flex-wrap items-center gap-32">
               <Button href={caseHref(featuredCaseSlug)} variant="cta">
-                Recent work
+                View selected case study
               </Button>
               <Button href="/#how-i-work" variant="text" arrow="down">
                 How I work

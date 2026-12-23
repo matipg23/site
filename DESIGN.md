@@ -73,8 +73,9 @@ two match exactly.
 
 - Spacing classes are literal pixels: `p-24` is 24px. The scale is 1, 2, 4, 8, 12, 16, 20, 24, 32,
   40, 48, 56, 64, 80, 96, 112, 128. Values outside it in Figma snap to the nearest step.
-- Page container (`.container-page`): 1344px max, 32px side padding (16px on phones). This is the
-  Figma content frame.
+- Page container (`.container-page`): 1440px max, so content is at most 1280px as in the Figma content
+  frame. Side padding is 16px on phones, then 48px (md), 64px (lg) and 80px (xl). The padding steps
+  are set in code, not Figma.
 - Sections open with `SectionLabel`: a Mono/SM-Bold accent eyebrow over a `border-default` rule.
 - Section rhythm: 96px top and bottom on Home, 64px top and 128px bottom on case studies.
 - Corners: 2px everywhere. No shadows, blur or gradients; rules and surfaces do the separating.

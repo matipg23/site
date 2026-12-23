@@ -16,8 +16,8 @@ export default function Story({
   figure: React.ReactNode;
 }) {
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-48 lg:grid-cols-[577fr_720fr] lg:gap-64">
-      <div className="flex flex-col gap-20">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-48 lg:gap-64 xl:grid-cols-[577fr_720fr]">
+      <div className="flex max-w-prose flex-col gap-20 xl:max-w-none">
         <p className="type-mono-xs-med uppercase text-accent">{kicker}</p>
         <h3 className="type-heading-lg uppercase text-primary">{heading}</h3>
         <p className="type-body-lg font-medium italic text-accent">{lead}</p>

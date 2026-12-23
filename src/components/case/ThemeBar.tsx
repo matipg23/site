@@ -60,7 +60,7 @@ export default function ThemeBar({
         <div className="border-b border-default">
           <div className="container-page relative flex items-center justify-between py-8 md:h-56 md:py-0">
             <nav aria-label="On this page" className="hidden md:block">
-              <ul className="type-mono-xs-upper flex items-center gap-32">
+              <ul className="type-mono-xs-upper flex items-center gap-16 lg:gap-32">
                 {anchors.map((a) => (
                   <li key={a.id}>
                     <a

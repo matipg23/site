@@ -119,7 +119,7 @@ function Featured() {
           </p>
         </div>
         <div className="relative">
-          <div className="flex gap-24 border-t border-subtle pt-24 md:gap-40">
+          <div className="flex flex-wrap gap-x-24 gap-y-16 border-t border-subtle pt-24 md:gap-x-40">
             <Stat value="5" label="Verticals" />
             <Stat value="20+" label="Designers" />
             <Stat value="3" label="Specialists" />
