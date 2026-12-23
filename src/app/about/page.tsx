@@ -11,7 +11,14 @@ export const metadata: Metadata = {
   description: "Lead product designer working across product design and design infrastructure at FanDuel, News UK and Nutmeg.",
 };
 
+// Shown in the desktop rail and the phone facts
+const rightToWork = ["EU passport (Spain, Italy)", "UK settled status"];
+const relocation = "Open to Spain";
+
 const rail = [
+  { title: "Location", items: ["Reading, United Kingdom", "Remote-first"], inFacts: true },
+  { title: "Right to work", items: rightToWork, inFacts: true },
+  { title: "Relocation", items: [relocation], inFacts: true },
   {
     title: "Focus areas",
     items: ["Product Design", "Design Systems", "DesignOps", "Design Strategy", "Agentic Design"],
@@ -34,7 +41,6 @@ const rail = [
     ],
   },
   { title: "Tools", items: ["Figma", "Cursor", "Claude Code", "Tokens Studio", "ZeroHeight", "GitHub", "Adobe CC"] },
-  { title: "Location", items: ["Reading, United Kingdom", "Remote-first"] },
 ];
 
 const intro = [
@@ -83,8 +89,10 @@ const chapters: { title: string; paragraphs: string[] }[] = [
 
 // Phone-only facts (Figma: About Me - Mobile (Option A) > Facts). The desktop rail covers the same ground.
 const facts = [
-  ["Based in", "Reading, United Kingdom, remote-first"],
-  ["Now", "Formation Design System, FanDuel"],
+  { label: "Based in", lines: ["Reading, United Kingdom, remote-first"] },
+  { label: "Now", lines: ["Formation Design System, FanDuel"] },
+  { label: "Right to work", lines: rightToWork },
+  { label: "Relocation", lines: [relocation] },
 ];
 
 // Figma: WIP > About Me - Revised (review) (375:89) at lg and up: left rail 260 + body 635, content column 1151.
@@ -92,7 +100,7 @@ const facts = [
 export default function AboutPage() {
   return (
     <>
-      <div className="mx-auto w-full max-w-[1215px] px-16 pb-64 md:px-32 lg:pt-64">
+      <div className="container-page max-w-[1311px] pb-64 lg:pt-64">
         <div className="lg:hidden">
           <div className="flex items-center gap-16 py-24">
             <Image
@@ -110,10 +118,16 @@ export default function AboutPage() {
             </ul>
           </div>
           <dl className="grid grid-cols-2 gap-16 border-y border-subtle py-16">
-            {facts.map(([label, value]) => (
+            {facts.map(({ label, lines }) => (
               <div key={label} className="flex flex-col gap-4">
                 <dt className="type-mono-xs-upper text-secondary">{label}</dt>
-                <dd className="type-body-sm text-primary">{value}</dd>
+                <dd className="type-body-sm text-primary">
+                  {lines.map((line) => (
+                    <span key={line} className="block">
+                      {line}
+                    </span>
+                  ))}
+                </dd>
               </div>
             ))}
           </dl>
@@ -176,11 +190,11 @@ export default function AboutPage() {
           </article>
         </div>
 
-        {/* Phones: the rail lists become accordions, Focus areas open (Location is in the facts above) */}
+        {/* Phones: the rail lists become accordions, Focus areas open (groups marked inFacts are in the facts above) */}
         <div className="pt-48 lg:hidden">
           <div className="border-t border-subtle">
             {rail
-              .filter((g) => g.title !== "Location")
+              .filter((g) => !g.inFacts)
               .map((group, i) => (
                 <details key={group.title} open={i === 0} className="group border-b border-subtle">
                   <summary className="flex h-56 cursor-pointer list-none items-center justify-between [&::-webkit-details-marker]:hidden">

@@ -28,7 +28,7 @@ export default function CaseSection({
 // Heading left, prose right (Figma "Frame 15": left container + 600px right container)
 export function Split({ heading, children }: { heading: React.ReactNode; children: React.ReactNode }) {
   return (
-    <div className="grid gap-40 lg:grid-cols-[1fr_600px] lg:gap-64">
+    <div className="grid gap-40 lg:grid-cols-[5fr_7fr] lg:gap-64 xl:grid-cols-[1fr_minmax(0,600px)]">
       <h3 className="type-display-xs text-primary">{heading}</h3>
       <div>{children}</div>
     </div>

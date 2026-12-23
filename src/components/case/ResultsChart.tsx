@@ -149,7 +149,7 @@ export default function ResultsChart() {
             >
               64.3
             </p>
-            <div className="flex gap-24 text-secondary" style={{ opacity: npsSubP }}>
+            <div className="flex flex-wrap gap-x-24 gap-y-8 text-secondary" style={{ opacity: npsSubP }}>
               {[
                 ["18", "promoters"],
                 ["10", "passives"],

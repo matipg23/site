@@ -143,8 +143,8 @@ module.exports = {
         "card-stack": "var(--space-card-stack)",
       },
       maxWidth: {
-        // Figma content frame: 1344 wide with 32px side padding (1280 of content)
-        content: "1344px",
+        // 1280 of content (Figma frame) plus the 80px xl padding on .container-page
+        content: "1440px",
         prose: "640px",
       },
       // Radius scale, values in tokens.css (defined in code, not yet in Figma)

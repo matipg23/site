@@ -81,10 +81,13 @@
   .type-display-2xl { font-size: clamp(72px, 13.9vw, 200px); line-height: 0.88; letter-spacing: -0.03em; }
   .type-display-xl  { font-size: clamp(64px, 11.1vw, 160px); line-height: 0.85; letter-spacing: -0.02em; }
   .type-display-lg  { font-size: clamp(44px, 6.67vw, 96px);  line-height: 0.92; letter-spacing: -0.01em; }
+  /* Add to a display style to size it from its container (needs container-type: inline-size on an ancestor), so
+     the Home headline keeps its authored lines whatever the page padding is. 12vw keeps "PRODUCTS" whole at 320px. */
+  .type-display-fit { font-size: clamp(min(44px, 12vw), 7.6cqw, 96px); }
   /* Mobile minimums sized so the longest single words in the copy ("INFRASTRUCTURE") fit 343px */
   .type-display-md  { font-size: clamp(28px, 5vw, 72px);     line-height: 0.92; letter-spacing: -0.01em; }
   .type-display-sm  { font-size: clamp(34px, 4.03vw, 58px);  line-height: 0.95; letter-spacing: -0.01em; }
-  .type-display-xs  { font-size: clamp(26px, 3.33vw, 48px);  line-height: 0.95; letter-spacing: -0.01em; }
+  .type-display-xs  { font-size: clamp(min(26px, 7vw), 3.33vw, 48px);  line-height: 0.95; letter-spacing: -0.01em; }
 
   /* Heading: Zalando Sans Expanded Black (upright, as in Figma) */
   .type-heading-xl, .type-heading-lg, .type-heading-md, .type-heading-sm, .type-heading-xs {
@@ -164,9 +167,9 @@
 
   .type-tag-md { font-size: 14px; line-height: 16.5px; letter-spacing: 0.22px; }
 
-  /* Page container: Figma content frame is 1344 wide with 32px side padding */
+  /* Page container: 1280px of content at most (Figma frame). Side padding widens with the viewport. */
   .container-page {
-    @apply mx-auto w-full max-w-content px-16 md:px-32;
+    @apply mx-auto w-full max-w-content px-16 md:px-48 lg:px-64 xl:px-80;
   }
 
   /*
